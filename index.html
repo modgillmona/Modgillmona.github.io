@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lata Devi — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            400: '#ff8c57',
+                            500: '#ff6b2c',
+                            600: '#e65214',
+                            700: '#c4410d',
+                            900: '#5c1d0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e5e5e5; overflow-x: hidden; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #ff6b2c; border-radius: 3px; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff6b2c; }
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes counter {
+            from { --num: 0; }
+            to { --num: var(--target); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-on-scroll.from-left {
+            transform: translateX(-40px);
+        }
+        .animate-on-scroll.from-left.visible {
+            transform: translateX(0);
+        }
+        .animate-on-scroll.from-right {
+            transform: translateX(40px);
+        }
+        .animate-on-scroll.from-right.visible {
+            transform: translateX(0);
+        }
+        .animate-on-scroll.scale-up {
+            transform: scale(0.85);
+        }
+        .animate-on-scroll.scale-up.visible {
+            transform: scale(1);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+
+        /* Hero gradient text */
+        .gradient-text {
+            background: linear-gradient(to right, #ffffff, #ff6b2c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass card */
+        .glass-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,107,44,0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 40px rgba(255,107,44,0.08);
+        }
+
+        /* Progress bar animation */
+        .progress-fill {
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .progress-fill.animated {
+            /* width set via JS */
+        }
+
+        /* Nav active indicator */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 20px;
+            height: 2px;
+            background: #ff6b2c;
+            border-radius: 1px;
+            transition: transform 0.3s ease;
+        }
+        .nav-link.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* Floating decoration */
+        .float-decoration {
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-decoration:nth-child(2) {
+            animation-delay: -2s;
+        }
+        .float-decoration:nth-child(3) {
+            animation-delay: -4s;
+        }
+
+        /* Timeline */
+        .timeline-line {
+            background: linear-gradient(to bottom, transparent, #ff6b2c, #ff6b2c, transparent);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Button glow */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+
+        /* Stat counter */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Toast notification */
+        .toast {
+            animation: slideDown 0.4s ease, fadeInUp 0.4s ease reverse 2.6s forwards;
+        }
+
+        /* Spinning border */
+        .spinning-border {
+            position: relative;
+        }
+        .spinning-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 9999px;
+            background: conic-gradient(from 0deg, transparent 0%, #ff6b2c 10%, transparent 20%);
+            animation: spin-slow 4s linear infinite;
+            z-index: -1;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,107,44,0.3), transparent);
+        }
+
+        /* Image mask */
+        .hero-image-mask {
+            mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between py-5">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-shadow duration-300">
+                        L
+                    </div>
+                    <span class="text-white font-semibold text-lg tracking-tight hidden sm:block">Lata Devi</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-1 bg-white/5 backdrop-blur-md rounded-full px-2 py-1.5 border border-white/10">
+                    <a href="#hero" class="nav-link active px-4 py-2 rounded-full text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-300">Home</a>
+                    <a href="#about" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-300">About</a>
+                    <a href="#education" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-300">Education</a>
+                    <a href="#skills" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-300">Skills</a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-300">Contact</a>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="#contact" class="hidden md:flex btn-glow items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-lg shadow-brand-500/20 hover:shadow-brand-500/40">
+                    <span>Hire Me</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+
+                <!-- Mobile Hamburger -->
+                <button id="menuBtn" class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center gap-1.5 hover:bg-white/10 transition-colors" aria-label="Menu">
+                    <span class="menu-line w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+                    <span class="menu-line w-5 h-0.5 bg-white rounded-full transition-all duration-300"></span>
+                    <span class="menu-line w-3.5 h-0.5 bg-white rounded-full transition-all duration-300 self-end mr-2.5"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-neutral-950/98 backdrop-blur-xl border-l border-white/10 z-50 flex flex-col md:hidden">
+            <div class="flex items-center justify-between p-6 border-b border-white/10">
+                <span class="text-white font-semibold text-lg">Menu</span>
+                <button id="closeMenu" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="Close Menu">
+                    <i data-lucide="x" class="w-5 h-5 text-white"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-2 p-6 flex-1">
+                <a href="#hero" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+                    <i data-lucide="home" class="w-5 h-5 text-brand-500"></i>
+                    <span class="font-medium">Home</span>
+                </a>
+                <a href="#about" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+                    <i data-lucide="user" class="w-5 h-5 text-brand-500"></i>
+                    <span class="font-medium">About</span>
+                </a>
+                <a href="#education" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+                    <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-500"></i>
+                    <span class="font-medium">Education</span>
+                </a>
+                <a href="#skills" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+                    <i data-lucide="zap" class="w-5 h-5 text-brand-500"></i>
+                    <span class="font-medium">Skills</span>
+                </a>
+                <a href="#contact" class="mobile-nav-link flex items-center gap-3 px-4 py-3.5 rounded-xl text-neutral-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+                    <i data-lucide="mail" class="w-5 h-5 text-brand-500"></i>
+                    <span class="font-medium">Contact</span>
+                </a>
+            </div>
+            <div class="p-6 border-t border-white/10">
+                <a href="#contact" class="btn-glow flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white px-6 py-3.5 rounded-xl font-medium w-full">
+                    <span>Get In Touch</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        <div id="menuOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden md:hidden opacity-0 transition-opacity duration-300"></div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/4 -left-40 w-[600px] h-[600px] bg-brand-500/8 rounded-full blur-[120px] float-decoration"></div>
+            <div class="absolute bottom-1/4 -right-40 w-[500px] h-[500px] bg-brand-600/6 rounded-full blur-[100px] float-decoration"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-500/3 rounded-full blur-[150px]"></div>
+            <!-- Grid pattern -->
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 40px 40px;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-12 w-full pt-28 pb-20">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-8" style="animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.2s; opacity: 0;">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        <span class="text-sm text-neutral-400">Available for opportunities</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.08] mb-6" style="animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.4s; opacity: 0;">
+                        <span class="text-white">Hi, I'm</span><br>
+                        <span class="gradient-text">Lata Devi</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-neutral-400 leading-relaxed max-w-lg mb-4" style="animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.6s; opacity: 0;">
+                        A passionate student from <span class="text-brand-500 font-medium">Punjab, India</span>, currently pursuing my education at <span class="text-brand-500 font-medium">Govt. ITI Women, Ropar</span>.
+                    </p>
+
+                    <p class="text-base text-neutral-500 leading-relaxed max-w-lg mb-10" style="animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.7s; opacity: 0;">
+                        Dedicated to learning, growing, and building a bright future through hard work and determination.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4" style="animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.8s; opacity: 0;">
+                        <a href="#contact" class="btn-glow inline-flex items-center gap-2.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white px-7 py-3.5 rounded-full font-medium text-base transition-all duration-300 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.03] active:scale-[0.98]">
+                            <span>Get In Touch</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#education" class="inline-flex items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white px-7 py-3.5 rounded-full font-medium text-base transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-500"></i>
+                            <span>My Journey</span>
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="flex gap-10 mt-14 pt-8 border-t border-white/10" style="animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 1s; opacity: 0;">
+                        <div>
+                            <div class="stat-number text-3xl font-semibold text-white" data-target="85" data-suffix="%">0%</div>
+                            <div class="text-sm text-neutral-500 mt-1">12th Marks</div>
+                        </div>
+                        <div>
+                            <div class="stat-number text-3xl font-semibold text-white" data-target="80" data-suffix="%">0%</div>
+                            <div class="text-sm text-neutral-500 mt-1">10th Marks</div>
+                        </div>
+                        <div>
+                            <div class="stat-number text-3xl font-semibold text-white" data-target="1" data-suffix="">0</div>
+                            <div class="text-sm text-neutral-500 mt-1">ITI Course</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Avatar/Image Area -->
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end" style="animation: scaleIn 1s cubic-bezier(0.16,1,0.3,1) forwards; animation-delay: 0.4s; opacity: 0;">
+                    <div class="relative">
+                        <!-- Spinning ring -->
+                        <div class="absolute inset-0 -m-4 rounded-full border border-brand-500/20" style="animation: spin-slow 20s linear infinite;"></div>
+                        <div class="absolute inset-0 -m-10 rounded-full border border-dashed border-white/5" style="animation: spin-slow 30s linear infinite reverse;"></div>
+
+                        <!-- Avatar container -->
+                        <div class="spinning-border w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden relative">
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-brand-600/20 to-brand-500/5 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center mx-auto mb-3 shadow-2xl shadow-brand-500/30">
+                                        <span class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white">L</span>
+                                    </div>
+                                    <p class="text-white font-medium text-lg">Lata Devi</p>
+                                    <p class="text-neutral-500 text-sm mt-0.5">Punjab, India</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating badges -->
+                        <div class="absolute -top-2 -right-2 bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2.5 shadow-xl float-decoration" style="animation-delay: -1s;">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i>
+                                <span class="text-sm font-medium text-white">85% in 12th</span>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-2 -left-2 bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2.5 shadow-xl float-decoration" style="animation-delay: -3s;">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-brand-500"></i>
+                                <span class="text-sm font-medium text-white">ITI Student</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-1/2 -right-8 bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2.5 shadow-xl float-decoration hidden sm:block" style="animation-delay: -5s;">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-brand-400"></i>
+                                <span class="text-sm font-medium text-white">Ropar, PB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce" style="animation-duration: 2s;">
+            <span class="text-xs text-neutral-600 tracking-widest uppercase">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-neutral-600"></i>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-16 lg:mb-20">
+                <div class="animate-on-scroll inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-2 mb-6">
+                    <i data-lucide="user" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm font-medium text-brand-400 tracking-wide">About Me</span>
+                </div>
+                <h2 class="animate-on-scroll stagger-1 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-4">
+                    Know Who <span class="font-serif italic text-brand-500">I Am</span>
+                </h2>
+                <p class="animate-on-scroll stagger-2 text-neutral-400 text-lg max-w-2xl mx-auto">
+                    A brief introduction about myself and my journey so far.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+                <!-- Left - Info Card -->
+                <div class="lg:col-span-2 animate-on-scroll from-left">
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-[60px]"></div>
+                        <div class="relative">
+                            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-600/20 to-brand-500/10 flex items-center justify-center mb-6 border border-brand-500/20">
+                                <i data-lucide="sparkles" class="w-10 h-10 text-brand-500"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-white mb-4">Lata Devi</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 text-neutral-400">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                                    <span>Punjab, India</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-neutral-400">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                                    <span>Govt. ITI Women, Ropar</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-neutral-400">
+                                    <i data-lucide="school" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                                    <span>Govt. Sen. Sec. School, Ghanauli</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-neutral-400">
+                                    <i data-lucide="languages" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                                    <span>Punjabi, Hindi, English</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Description -->
+                <div class="lg:col-span-3 animate-on-scroll from-right">
+                    <div class="space-y-6">
+                        <p class="text-lg text-neutral-300 leading-relaxed">
+                            Hello! I'm <span class="text-white font-medium">Lata Devi</span>, a dedicated and ambitious student hailing from the beautiful state of <span class="text-brand-500 font-medium">Punjab, India</span>. I completed my schooling from <span class="text-white font-medium">Govt. Sen. Sec. School, Ghanauli, Ropar</span>, where I scored <span class="text-brand-500 font-semibold">80%</span> in my 10th class and <span class="text-brand-500 font-semibold">85%</span> in my 12th class.
+                        </p>
+                        <p class="text-lg text-neutral-400 leading-relaxed">
+                            Currently, I am pursuing my further education at <span class="text-white font-medium">Govt. ITI Women, Ropar</span>, where I am gaining practical skills and technical knowledge that will help me build a strong career foundation.
+                        </p>
+                        <p class="text-lg text-neutral-400 leading-relaxed">
+                            I believe in the power of <span class="text-brand-500">hard work</span>, <span class="text-brand-500">consistency</span>, and <span class="text-brand-500">continuous learning</span>. My goal is to grow professionally and contribute meaningfully to society while making my family and community proud.
+                        </p>
+
+                        <!-- Quick highlights -->
+                        <div class="grid sm:grid-cols-2 gap-4 pt-4">
+                            <div class="flex items-center gap-3 bg-white/3 rounded-xl px-4 py-3 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <span class="text-neutral-300 text-sm">Consistent Academic Performer</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/3 rounded-xl px-4 py-3 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <span class="text-neutral-300 text-sm">Technical Skill Building</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/3 rounded-xl px-4 py-3 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <span class="text-neutral-300 text-sm">Determined & Hardworking</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/3 rounded-xl px-4 py-3 border border-white/5">
+                                <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <span class="text-neutral-300 text-sm">Eager to Learn & Grow</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section id="education" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-16 lg:mb-20">
+                <div class="animate-on-scroll inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-2 mb-6">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm font-medium text-brand-400 tracking-wide">Education</span>
+                </div>
+                <h2 class="animate-on-scroll stagger-1 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-4">
+                    My Academic <span class="font-serif italic text-brand-500">Journey</span>
+                </h2>
+                <p class="animate-on-scroll stagger-2 text-neutral-400 text-lg max-w-2xl mx-auto">
+                    A timeline of my educational milestones and achievements.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Timeline line -->
+                <div class="absolute left-6 sm:left-1/2 sm:-translate-x-px top-0 bottom-0 w-0.5 timeline-line"></div>
+
+                <!-- Item 1: 10th Class -->
+                <div class="animate-on-scroll from-left relative flex flex-col sm:flex-row gap-6 sm:gap-0 mb-16">
+                    <div class="sm:w-1/2 sm:pr-12 sm:text-right">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <div class="inline-flex items-center gap-2 bg-brand-500/10 rounded-full px-3 py-1 mb-4">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-500"></i>
+                                <span class="text-xs font-medium text-brand-400">Completed</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">10th Class</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Govt. Sen. Sec. School, Ghanauli, Ropar</p>
+                            <div class="flex items-center justify-start sm:justify-end gap-3">
+                                <div class="text-right">
+                                    <div class="text-3xl font-bold text-brand-500">80%</div>
+                                    <div class="text-xs text-neutral-500 mt-0.5">Scored Marks</div>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                                    <i data-lucide="award" class="w-6 h-6 text-brand-500"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Timeline dot -->
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-brand-500 border-4 border-neutral-950 shadow-lg shadow-brand-500/30 z-10"></div>
+                    <div class="sm:w-1/2 sm:pl-12 hidden sm:block"></div>
+                </div>
+
+                <!-- Item 2: 12th Class -->
+                <div class="animate-on-scroll from-right relative flex flex-col sm:flex-row gap-6 sm:gap-0 mb-16">
+                    <div class="sm:w-1/2 sm:pr-12 hidden sm:block"></div>
+                    <!-- Timeline dot -->
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 top-8 w-4 h-4 rounded-full bg-brand-500 border-4 border-neutral-950 shadow-lg shadow-brand-500/30 z-10"></div>
+                    <div class="sm:w-1/2 sm:pl-12">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <div class="inline-flex items-center gap-2 bg-green-500/10 rounded-full px-3 py-1 mb-4">
+                                <i data-lucide="star" class="w-3.5 h-3.5 text-green-400"></i>
+                                <span class="text-xs font-medium text-green-400">Best Score</span>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-2">12th Class</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Govt. Sen. Sec. School, Ghanauli, Ropar</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center">
+                                    <i data-lucide="trophy" class="w-6 h-6 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-3xl font-bold text-green-400">85%</div>
+                                    <div class="text-xs text-neutral-500 mt-0.5">Scored Marks</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: ITI (Current) -->
+                <div class="animate-on-scroll from-left relative flex flex-col sm:flex-row gap-6 sm:gap-0">
+                    <div class="sm:w-1/2 sm:pr-12 sm:text-right">
+                        <div class="glass-card rounded-2xl p-6 sm:p-8 border-brand-500/20 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-brand-500/10 rounded-full blur-[40px]"></div>
+                            <div class="relative">
+                                <div class="inline-flex items-center gap-2 bg-brand-500/10 rounded-full px-3 py-1 mb-4">
+                                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                                    <span class="text-xs font-medium text-brand-400">Currently Pursuing</span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">ITI Course</h3>
+                                <p class="text-neutral-400 text-sm mb-4">Govt. ITI Women, Ropar</p>
+                                <div class="flex items-center justify-start sm:justify-end gap-3">
+                                    <div class="text-right">
+                                        <div class="text-lg font-semibold text-brand-500">In Progress</div>
+                                        <div class="text-xs text-neutral-500 mt-0.5">Building Technical Skills</div>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                                        <i data-lucide="wrench" class="w-6 h-6 text-brand-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Timeline dot (pulsing) -->
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 top-8 z-10">
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-neutral-950 shadow-lg shadow-brand-500/30 relative">
+                            <div class="absolute inset-[-6px] rounded-full border-2 border-brand-500/30" style="animation: pulse-ring 2s ease-in-out infinite;"></div>
+                        </div>
+                    </div>
+                    <div class="sm:w-1/2 sm:pl-12 hidden sm:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="absolute top-1/2 right-0 w-[400px] h-[400px] bg-brand-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-16 lg:mb-20">
+                <div class="animate-on-scroll inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-2 mb-6">
+                    <i data-lucide="zap" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm font-medium text-brand-400 tracking-wide">Skills & Strengths</span>
+                </div>
+                <h2 class="animate-on-scroll stagger-1 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-4">
+                    What I <span class="font-serif italic text-brand-500">Bring</span>
+                </h2>
+                <p class="animate-on-scroll stagger-2 text-neutral-400 text-lg max-w-2xl mx-auto">
+                    My key strengths and areas of expertise that define me.
+                </p>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="animate-on-scroll stagger-1 glass-card rounded-2xl p-7 group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="book-open" class="w-7 h-7 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Academic Excellence</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Consistently strong academic performance with 80% in 10th and 85% in 12th class examinations.</p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="animate-on-scroll stagger-2 glass-card rounded-2xl p-7 group">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="wrench" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Technical Skills</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Gaining hands-on technical knowledge through ITI training, building practical industry-relevant skills.</p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="animate-on-scroll stagger-3 glass-card rounded-2xl p-7 group">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="target" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Determination</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Strong willpower and determination to overcome challenges and achieve my goals no matter the obstacles.</p>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="animate-on-scroll stagger-4 glass-card rounded-2xl p-7 group">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="lightbulb" class="w-7 h-7 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Quick Learner</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Ability to grasp new concepts quickly and adapt to new environments and learning opportunities.</p>
+                </div>
+
+                <!-- Skill Card 5 -->
+                <div class="animate-on-scroll stagger-5 glass-card rounded-2xl p-7 group">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="heart-handshake" class="w-7 h-7 text-red-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Teamwork</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Excellent at collaborating with others, sharing ideas, and working together towards common objectives.</p>
+                </div>
+
+                <!-- Skill Card 6 -->
+                <div class="animate-on-scroll stagger-6 glass-card rounded-2xl p-7 group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="message-circle" class="w-7 h-7 text-brand-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Communication</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed">Effective communication skills in Punjabi, Hindi, and English with the ability to express ideas clearly.</p>
+                </div>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="mt-16 max-w-2xl mx-auto animate-on-scroll">
+                <h3 class="text-xl font-semibold text-white mb-8 text-center">Proficiency Overview</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-neutral-300">Academic Knowledge</span>
+                            <span class="text-sm font-semibold text-brand-500 progress-label" data-target="85">0%</span>
+                        </div>
+                        <div class="h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="progress-fill h-full bg-gradient-to-r from-brand-600 to-brand-500 rounded-full" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-neutral-300">Technical Skills (ITI)</span>
+                            <span class="text-sm font-semibold text-brand-500 progress-label" data-target="70">0%</span>
+                        </div>
+                        <div class="h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="progress-fill h-full bg-gradient-to-r from-blue-600 to-blue-500 rounded-full" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-neutral-300">Communication</span>
+                            <span class="text-sm font-semibold text-brand-500 progress-label" data-target="80">0%</span>
+                        </div>
+                        <div class="h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="progress-fill h-full bg-gradient-to-r from-green-600 to-green-500 rounded-full" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-neutral-300">Dedication & Hard Work</span>
+                            <span class="text-sm font-semibold text-brand-500 progress-label" data-target="95">0%</span>
+                        </div>
+                        <div class="h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="progress-fill h-full bg-gradient-to-r from-purple-600 to-purple-500 rounded-full" data-width="95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ==================== INSPIRATION / QUOTE SECTION ==================== -->
+    <section class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-900/20 via-transparent to-transparent pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+            <div class="animate-on-scroll scale-up">
+                <div class="glass-card rounded-3xl p-10 sm:p-14 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-brand-500/5 to-transparent pointer-events-none"></div>
+                    <div class="relative">
+                        <i data-lucide="quote" class="w-12 h-12 text-brand-500/30 mx-auto mb-6"></i>
+                        <blockquote class="text-xl sm:text-2xl lg:text-3xl font-light text-white leading-relaxed mb-8">
+                            "Education is the most powerful weapon which you can use to <span class="font-serif italic text-brand-500 font-medium">change the world</span>."
+                        </blockquote>
+                        <div class="flex items-center justify-center gap-3">
+                            <div class="w-8 h-px bg-brand-500/40"></div>
+                            <span class="text-sm text-neutral-400 font-medium">Dr. B.R. Ambedkar</span>
+                            <div class="w-8 h-px bg-brand-500/40"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-16 lg:mb-20">
+                <div class="animate-on-scroll inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 rounded-full px-4 py-2 mb-6">
+                    <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm font-medium text-brand-400 tracking-wide">Contact</span>
+                </div>
+                <h2 class="animate-on-scroll stagger-1 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-4">
+                    Let's <span class="font-serif italic text-brand-500">Connect</span>
+                </h2>
+                <p class="animate-on-scroll stagger-2 text-neutral-400 text-lg max-w-2xl mx-auto">
+                    Feel free to reach out for any opportunities, collaborations, or just to say hello!
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-12">
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="animate-on-scroll from-left glass-card rounded-2xl p-6 group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-neutral-500 mb-0.5">Location</h4>
+                                <p class="text-white font-medium">Ropar, Punjab, India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll from-left stagger-1 glass-card rounded-2xl p-6 group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-neutral-500 mb-0.5">Institution</h4>
+                                <p class="text-white font-medium">Govt. ITI Women, Ropar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll from-left stagger-2 glass-card rounded-2xl p-6 group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="clock" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-neutral-500 mb-0.5">Availability</h4>
+                                <p class="text-white font-medium">Open for Opportunities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 animate-on-scroll from-right">
+                    <form id="contactForm" class="glass-card rounded-2xl p-8 sm:p-10 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-neutral-400 mb-2">Your Name</label>
+                                <input type="text" id="name" placeholder="Enter your name" required
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all duration-300">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-neutral-400 mb-2">Your Email</label>
+                                <input type="email" id="email" placeholder="Enter your email" required
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-neutral-400 mb-2">Subject</label>
+                            <input type="text" id="subject" placeholder="What's this about?" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all duration-300">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-neutral-400 mb-2">Message</label>
+                            <textarea id="message" rows="5" placeholder="Write your message here..." required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-brand-500/50 focus:ring-1 focus:ring-brand-500/20 transition-all duration-300 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-glow w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white px-8 py-4 rounded-xl font-medium text-base transition-all duration-300 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:scale-[1.02] active:scale-[0.98]">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center text-white font-bold text-sm">L</div>
+                    <span class="text-white font-semibold">Lata Devi</span>
+                </div>
+
+                <!-- Footer Nav -->
+                <div class="flex items-center gap-6">
+                    <a href="#hero" class="text-sm text-neutral-500 hover:text-white transition-colors duration-300">Home</a>
+                    <a href="#about" class="text-sm text-neutral-500 hover:text-white transition-colors duration-300">About</a>
+                    <a href="#education" class="text-sm text-neutral-500 hover:text-white transition-colors duration-300">Education</a>
+                    <a href="#skills" class="text-sm text-neutral-500 hover:text-white transition-colors duration-300">Skills</a>
+                    <a href="#contact" class="text-sm text-neutral-500 hover:text-white transition-colors duration-300">Contact</a>
+                </div>
+
+                <!-- Copyright -->
+                <p class="text-sm text-neutral-600">
+                    © <span id="year"></span> Lata Devi. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toastContainer" class="fixed top-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+    <!-- ==================== BACK TO TOP ==================== -->
+    <button id="backToTop" class="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-brand-500/20 border border-brand-500/30 backdrop-blur-md flex items-center justify-center text-brand-500 hover:bg-brand-500 hover:text-white transition-all duration-300 opacity-0 translate-y-4 pointer-events-none shadow-lg shadow-brand-500/10" aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ---- Year ----
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ---- Mobile Menu ----
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => menuOverlay.style.opacity = '1');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.style.opacity = '0';
+            setTimeout(() => menuOverlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        mobileNavLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ---- Navbar scroll effect ----
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 50) {
+                navbar.style.background = 'rgba(10,10,10,0.85)';
+                navbar.style.backdropFilter = 'blur(12px)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = '1px solid transparent';
+            }
+            lastScroll = scrollY;
+        });
+
+        // ---- Active nav link on scroll ----
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollY = window.scrollY + 150;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        window.addEventListener('scroll', updateActiveNav);
+
+        // ---- Scroll animations (Intersection Observer) ----
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Animate progress bars
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => { bar.style.width = width; }, 200);
+                    });
+
+                    // Animate progress labels
+                    const progressLabels = entry.target.querySelectorAll('.progress-label');
+                    progressLabels.forEach(label => {
+                        const target = parseInt(label.getAttribute('data-target'));
+                        animateCounter(label, 0, target, 1500, '%');
+                    });
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ---- Stat counter animation ----
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    animateCounter(el, 0, target, 2000, suffix);
+                    statObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(el => statObserver.observe(el));
+
+        function animateCounter(element, start, end, duration, suffix) {
+            const startTime = performance.now();
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(start + (end - start) * ease);
+                element.textContent = current + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // ---- Back to top ----
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ---- Contact Form ----
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!name || !email) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+
+            // Simulate sending
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>Sending...</span>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                contactForm.reset();
+                showToast(`Thank you, ${name}! Your message has been sent successfully.`, 'success');
+                lucide.createIcons();
+            }, 1500);
+        });
+
+        // ---- Toast Notification ----
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const iconName = type === 'success' ? 'check-circle' : 'alert-circle';
+            const colors = type === 'success'
+                ? 'bg-green-500/10 border-green-500/20 text-green-400'
+                : 'bg-red-500/10 border-red-500/20 text-red-400';
+
+            toast.className = `toast flex items-start gap-3 ${colors} backdrop-blur-xl border rounded-xl px-5 py-4 max-w-sm shadow-2xl`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                <p class="text-sm font-medium text-white leading-relaxed">${message}</p>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ---- Smooth scroll for anchor links ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ---- Keyboard accessibility: close menu on Escape ----
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
+        });
+    </script>
+</body>
+</html>
